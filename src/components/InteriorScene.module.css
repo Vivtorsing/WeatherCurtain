@@ -1,0 +1,469 @@
+.room {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/*wall*/
+.wall {
+  position: absolute;
+  inset: 0;
+  background: #1a130d;
+}
+
+.ceiling {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12%;
+  background: linear-gradient(to bottom, #0e0a06, #1a130d);
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 30px,
+      rgba(100, 70, 40, 0.06) 30px,
+      rgba(100, 70, 40, 0.06) 32px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 30px,
+      rgba(100, 70, 40, 0.04) 30px,
+      rgba(100, 70, 40, 0.04) 32px),
+    linear-gradient(160deg, #231a10, #1a1208, #221912);
+  transition: opacity 0.4s;
+}
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(to bottom,
+    #2d1f0e 0%,
+    #3a2810 30%,
+    #2d1f0e 60%,
+    #251808 100%);
+  /*floor wood planks*/
+  background-image:
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 60px,
+      rgba(0, 0, 0, 0.12) 60px,
+      rgba(0, 0, 0, 0.12) 62px),
+    linear-gradient(to bottom, #2d1f0e, #251808);
+}
+
+.baseboard {
+  position: absolute;
+  bottom: 22%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(to bottom, #4a2f14, #3a2010);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.4s;
+}
+
+.shadowLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent);
+  transition: opacity 0.4s;
+}
+
+.shadowRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.5), transparent);
+  transition: opacity 0.4s;
+}
+
+/*window*/
+.windowUnit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  width: min(52vw, 52vh);
+  height: min(60vw, 60vh);
+  z-index: 10;
+}
+
+.windowOuter {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #5a3e20, #3a2410, #4a3018);
+  border-radius: 4px;
+  padding: 16px 16px 0;
+  transition: box-shadow 0.6s ease;
+}
+
+.windowFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.windowTop {
+  height: 14px;
+  background: linear-gradient(to bottom, #6a4a25, #4a3018);
+  border-radius: 2px 2px 0 0;
+  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.windowSideLeft {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 14px;
+  bottom: 50px;
+  background: linear-gradient(to right, #6a4a25, #4a3018);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.windowSideRight {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  width: 14px;
+  bottom: 50px;
+  background: linear-gradient(to left, #6a4a25, #4a3018);
+  box-shadow: inset 2px 0 6px rgba(0, 0, 0, 0.4);
+}
+
+/*window glass*/
+.windowGlass {
+  position: relative;
+  flex: 1;
+  margin: 0 14px;
+  overflow: hidden;
+  background: #1a2a3a;
+}
+
+.windowReveal {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0s;
+}
+
+.glassOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+
+.frostPattern {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(180, 220, 255, 0.15), transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(180, 220, 255, 0.10), transparent 40%),
+    linear-gradient(135deg, rgba(160, 200, 240, 0.25), rgba(100, 140, 180, 0.1));
+}
+
+.glassReflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.04) 80%,
+    transparent 100%);
+}
+
+/* Window pane bars */
+.windowBars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.barHorizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  background: linear-gradient(to bottom, #5a3e20, #3a2410, #5a3e20);
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.barVertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  background: linear-gradient(to right, #5a3e20, #3a2410, #5a3e20);
+  transform: translateX(-50%);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.6);
+}
+
+/*window ledge*/
+.windowLedge {
+  position: relative;
+  height: 50px;
+}
+
+.ledgeSurface {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  right: -20px;
+  height: 18px;
+  background: linear-gradient(to bottom, #7a5030, #5a3820);
+  border-radius: 2px 2px 0 0;
+  box-shadow:
+    0 -3px 8px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(255, 200, 120, 0.1);
+}
+
+.ledgeFront {
+  position: absolute;
+  top: 18px;
+  left: -20px;
+  right: -20px;
+  height: 32px;
+  background: linear-gradient(to bottom, #5a3820, #3a2010);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/*ledge items*/
+.ledgeItems {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+/*plant pot*/
+.plantPot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.plantBody {
+  width: 22px;
+  height: 24px;
+  background: radial-gradient(ellipse at 30% 30%, #6aaa70, #3d7a45);
+  border-radius: 50% 50% 20% 20%;
+  position: relative;
+  animation: plantSway 4s ease-in-out infinite alternate;
+}
+
+.plantBody::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 12px;
+  background: #3d6b3d;
+  border-radius: 2px;
+}
+
+.plantBody::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 30%;
+  width: 12px;
+  height: 8px;
+  background: #4a8c52;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+
+@keyframes plantSway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+.plantPotBase {
+  width: 18px;
+  height: 14px;
+  background: linear-gradient(to bottom, #c87840, #a05828);
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+}
+
+/*candle*/
+.candleHolder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle {
+  width: 10px;
+  height: 22px;
+  background: linear-gradient(to right, #f5e8d0, #e8d5b8, #f5e8d0);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(255, 160, 40, 0.3);
+}
+
+.candleFlame {
+  width: 6px;
+  height: 10px;
+  background: radial-gradient(ellipse at 50% 80%, #fff5a0, #ffa020, #ff4000);
+  border-radius: 50% 50% 30% 30%;
+  margin-bottom: -2px;
+  animation: flicker 1.2s ease-in-out infinite alternate;
+  box-shadow: 0 0 12px 4px rgba(255, 140, 30, 0.5);
+}
+
+@keyframes flicker {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: scaleX(0.85) scaleY(1.1) rotate(2deg);
+  }
+  60% {
+    transform: scaleX(1.1) scaleY(0.9) rotate(-1deg);
+  }
+  100% {
+    transform: scaleX(0.9) scaleY(1.05) rotate(1deg);
+  }
+}
+
+/*curtains*/
+.curtains {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.curtainRod {
+  position: absolute;
+  top: 8px;
+  left: -10px;
+  right: -10px;
+  height: 10px;
+  background: linear-gradient(to bottom, #8a6a40, #6a4a28, #8a6a40);
+  border-radius: 5px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.4s;
+}
+
+.curtainRod::before,
+.curtainRod::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, #a08050, #6a4a28);
+  border-radius: 50%;
+}
+
+.curtainRod::before {
+  left: -6px;
+}
+
+.curtainRod::after {
+  right: -6px;
+}
+
+.curtainLeft {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 46%;
+  bottom: 0;
+  background: linear-gradient(to right,
+    #3d2b1f 0%,
+    #4a3525 20%,
+    #3a2818 50%,
+    #5a3d28 65%,
+    #4a3525 80%,
+    #3a2818 100%);
+  transform-origin: top left;
+  transition: transform 0.05s;
+  display: flex;
+  overflow: hidden;
+}
+
+.curtainRight {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  width: 46%;
+  bottom: 0;
+  background: linear-gradient(to left,
+    #3d2b1f 0%,
+    #4a3525 20%,
+    #3a2818 50%,
+    #5a3d28 65%,
+    #4a3525 80%,
+    #3a2818 100%);
+  transform-origin: top right;
+  transition: transform 0.05s;
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.curtainFold {
+  flex: 1;
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0.2),
+    rgba(255, 255, 255, 0.04),
+    rgba(0, 0, 0, 0.15));
+}
+
+/*bottom curtain*/
+.curtainLeft::after,
+.curtainRight::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.3));
+}
+
+/*lamp glow*/
+.lampGlow {
+  position: absolute;
+  bottom: 18%;
+  right: 8%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at center,
+    rgba(255, 180, 80, 0.15) 0%,
+    rgba(255, 140, 40, 0.08) 40%,
+    transparent 70%);
+  pointer-events: none;
+  transition: opacity 0.6s;
+}

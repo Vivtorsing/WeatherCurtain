@@ -1,0 +1,128 @@
+.section {
+  background: linear-gradient(to bottom,
+    #060d18,
+    #0a1525 20%,
+    #0c1828 60%,
+    #080f1c);
+  position: relative;
+  padding-bottom: 80px;
+}
+
+.topBleed {
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, #060d18);
+  margin-top: -80px;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* animated background particles*/
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(30, 80, 160, 0.06), transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(20, 60, 120, 0.05), transparent 50%);
+  pointer-events: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 24px 48px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.heroVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heroEyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(100, 180, 255, 0.5);
+  margin-bottom: 14px;
+}
+
+.eyebrowDot {
+  width: 4px;
+  height: 4px;
+  background: rgba(100, 180, 255, 0.4);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 500;
+  color: #d8eeff;
+  margin-bottom: 12px;
+  line-height: 1.1;
+  text-shadow: 0 0 60px rgba(80, 160, 255, 0.2);
+}
+
+.heroSub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: rgba(130, 180, 220, 0.4);
+}
+
+/*content layout*/
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*footer*/
+.footer {
+  text-align: center;
+  padding: 48px 24px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.footerText {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(100, 150, 200, 0.25);
+}

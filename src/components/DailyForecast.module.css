@@ -1,0 +1,176 @@
+.wrapper {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sectionIcon {
+  font-size: 1.4rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #d8eeff;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 100px 32px 1fr 200px 140px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(15, 25, 40, 0.5);
+  border: 1px solid rgba(100, 180, 255, 0.07);
+  border-radius: 14px;
+  transition: background 0.2s, border-color 0.2s;
+  opacity: 0;
+  animation: rowIn 0.4s ease calc(var(--i) * 0.07s + 0.2s) both;
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.row:hover {
+  background: rgba(25, 45, 70, 0.7);
+  border-color: rgba(100, 180, 255, 0.18);
+}
+
+.dayLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dayName {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: #c8dff0;
+  font-weight: 500;
+}
+
+.todayBadge {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(100, 200, 255, 0.7);
+  background: rgba(60, 140, 220, 0.18);
+  border: 1px solid rgba(80, 160, 255, 0.2);
+  border-radius: 20px;
+  padding: 1px 6px;
+}
+
+.icon {
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.condLabel {
+  font-size: 0.78rem;
+  color: rgba(150, 200, 240, 0.55);
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/*temperature range bar*/
+.tempRange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.minTemp {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: rgba(150, 200, 240, 0.55);
+  width: 28px;
+  text-align: right;
+}
+
+.maxTemp {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #c8e8ff;
+  width: 28px;
+}
+
+.rangeTrack {
+  flex: 1;
+  height: 6px;
+  background: rgba(100, 180, 255, 0.08);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.rangeFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(80, 160, 255, 0.5), rgba(180, 230, 255, 0.9));
+  border-radius: 3px;
+  transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 0.05s + 0.4s),
+    width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 0.05s + 0.4s);
+}
+
+.extras {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.extraChip {
+  font-size: 0.67rem;
+  color: rgba(130, 200, 240, 0.55);
+  background: rgba(60, 120, 200, 0.1);
+  border: 1px solid rgba(80, 160, 255, 0.12);
+  border-radius: 20px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/*responsive*/
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 80px 28px 1fr 140px;
+  }
+  .extras {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .condLabel {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 70px 28px 120px;
+  }
+}

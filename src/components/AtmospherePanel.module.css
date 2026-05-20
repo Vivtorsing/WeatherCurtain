@@ -1,0 +1,137 @@
+.wrapper {
+  background: rgba(10, 18, 30, 0.65);
+  border: 1px solid rgba(100, 180, 255, 0.1);
+  border-radius: 24px;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease 0.1s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.sectionIcon {
+  font-size: 1.4rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #c8dff0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*compass*/
+.compassCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.compass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.compassSvg {
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(60, 120, 200, 0.2));
+}
+
+.compassInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.compassDir {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: #c8e0ff;
+  font-weight: 500;
+}
+
+.compassSpeed {
+  font-size: 0.72rem;
+  color: rgba(150, 200, 240, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gustBadge {
+  font-size: 0.68rem;
+  color: rgba(255, 180, 100, 0.7);
+  background: rgba(255, 140, 60, 0.1);
+  border: 1px solid rgba(255, 140, 60, 0.2);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+/*bars*/
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.statBarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.statBarLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(150, 200, 240, 0.5);
+}
+
+.statBarValue {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: #c8e8ff;
+}
+
+.statBarTrack {
+  height: 6px;
+  background: rgba(100, 180, 255, 0.07);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.statBarFill {
+  height: 100%;
+  border-radius: 3px;
+  width: 0;
+  transition: width 0.9s cubic-bezier(0.34, 1.2, 0.64, 1);
+}

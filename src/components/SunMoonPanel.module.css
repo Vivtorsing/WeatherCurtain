@@ -1,0 +1,93 @@
+.wrapper {
+  background: rgba(12, 18, 30, 0.65);
+  border: 1px solid rgba(255, 200, 100, 0.1);
+  border-radius: 24px;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.sectionIcon {
+  font-size: 1.4rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #ffe8b0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.arcBox {
+  flex: 1;
+  min-width: 200px;
+}
+
+.arcSvg {
+  display: block;
+  width: 100%;
+}
+
+.progressArc {
+  transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.sunDot {
+  animation: sunPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+  from {
+    r: 5;
+    opacity: 0.9;
+  }
+  to {
+    r: 7;
+    opacity: 1;
+  }
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.statItem {
+  text-align: center;
+}
+
+.statValue {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: #ffe8a0;
+  font-weight: 500;
+}
+
+.statLabel {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 200, 100, 0.4);
+  margin-top: 2px;
+}
